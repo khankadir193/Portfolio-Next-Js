@@ -1,45 +1,47 @@
-
+import { Code2, Server, Wrench } from 'lucide-react';
 import { SectionTitle, TechTag } from '../SectionComponents';
-import styles from './SkillsSection.module.css';
+import MotionSection from '../components/MotionSection';
 import { skillsData } from '../data/skillsData';
+import styles from './SkillsSection.module.css';
 
-// Static — defined outside the component so it is never re-created.
-// React Compiler (enabled in next.config.mjs) also handles memoization,
-// but module-level constants are the clearest way to express static data.
 const SKILL_CATEGORIES = [
-  { title: 'Frontend', skills: skillsData.frontend, icon: '🎨' },
-  { title: 'Backend', skills: skillsData.backend, icon: '⚙️' },
-  { title: 'Software / Tools', skills: skillsData.software, icon: '🛠️' },
+  { title: 'Frontend', skills: skillsData.frontend.slice(0, 8), Icon: Code2 },
+  { title: 'Backend', skills: skillsData.backend.slice(0, 8), Icon: Server },
+  { title: 'Tools', skills: skillsData.software.slice(0, 8), Icon: Wrench },
 ];
 
 export default function SkillsSection() {
-  // No useRef/useEffect needed — the cosmetic scroll-fade indicator (.scrollable)
-  // has been removed. The functional scrollbar is preserved via CSS alone.
-
   return (
-    <section id="skills" className={styles.skillsSection} aria-labelledby="skills-heading">
-      <SectionTitle id="skills-heading">Skills</SectionTitle>
+    <section id="skills" className="section-block" aria-labelledby="skills-heading">
+      <MotionSection>
+        <SectionTitle
+          id="skills-heading"
+          subtitle="Core technologies used across production frontend and full-stack projects."
+        >
+          Skills
+        </SectionTitle>
 
-      <div className={styles.skillsGrid}>
-        {SKILL_CATEGORIES.map((category, index) => (
-          <div key={category.title} className={styles.skillsGridItem}>
-            <article className={styles.skillCardContainer}>
-              <div className={styles.skillCardIcon} aria-hidden="true">{category.icon}</div>
-              <h3 className={styles.skillCardTitle}>{category.title}</h3>
+        <div className={styles.grid}>
+          {SKILL_CATEGORIES.map(({ title, skills, Icon }) => (
+            <article key={title} className={styles.card}>
+              <div className={styles.header}>
+                <Icon size={17} className={styles.icon} aria-hidden="true" />
+                <h3 className={styles.title}>{title}</h3>
+              </div>
 
               <div
-                className={styles.skillsList}
+                className={styles.list}
                 role="list"
-                aria-label={`${category.title} skills list`}
+                aria-label={`${title} skills`}
               >
-                {category.skills.map((skill) => (
-                  <TechTag key={`${category.title}-${skill}`} label={skill} variant="outline" />
+                {skills.map((skill) => (
+                  <TechTag key={`${title}-${skill}`} label={skill} />
                 ))}
               </div>
             </article>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </MotionSection>
     </section>
   );
 }

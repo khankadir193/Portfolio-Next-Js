@@ -1,39 +1,30 @@
-// Skills data
+// Skills data (max 8 per group, strongest first)
 export const skillsData = {
   frontend: [
-    'React js',
-    'JavaScript (ES6+)', 
+    'React.js',
+    'Next.js',
     'TypeScript',
-    'Next js',
-    'React Hooks',
-    'React Router',
+    'JavaScript (ES6+)',
     'Redux Toolkit',
-    'Redux',
     'React Query',
-    'Context API',
     'HTML5',
-    'CSS3'
+    'CSS3',
   ],
   backend: [
-    'Node js',
-    'Express js',
-    'REST APIs',
+    'Node.js',
+    'Express.js',
+    'PostgreSQL',
     'Supabase',
-    'PostgreSQL'
+    'REST APIs',
   ],
   software: [
     'Git',
     'GitHub',
-    'Vite',
-    'npm',
-    'ESLint',
-    'Prettier',
-    'Chrome DevTools',
-    'Jest',
-    'Unit Testing',
-    'VS Code',
     'Tailwind CSS',
     'Material UI',
-    'Styled-Components'
-  ]
+    'Vite',
+    'Jest',
+    'ESLint',
+    'Chrome DevTools',
+  ],
 };

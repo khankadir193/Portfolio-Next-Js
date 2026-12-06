@@ -1,77 +1,19 @@
 'use client';
 
 import { useState, useRef, useCallback, useEffect, useId } from 'react';
+import { Bot, Send, X, Sparkles } from 'lucide-react';
 import { lockScroll, unlockScroll } from '../../utils/scrollLock';
 import styles from './AIAssistant.module.css';
 
 // ─── Suggested starter questions ──────────────────────────────────────────────
 const SUGGESTIONS = [
-  'Summarize Abdul Kadir\'s React experience',
+  "Summarize Abdul Kadir's React experience",
   'Explain the AI SaaS Dashboard project',
   'What technologies has he worked with?',
   'Tell me about his work experience',
   'What is his educational background?',
   'What are his key achievements?',
 ];
-
-// ─── Icons (inline SVG — no extra dependency) ─────────────────────────────────
-function BotIcon({ className }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="11" width="18" height="11" rx="2" />
-      <circle cx="12" cy="5" r="2" />
-      <path d="M12 7v4" />
-      <path d="M8 15h.01M12 15h.01M16 15h.01" strokeWidth="2.5" />
-    </svg>
-  );
-}
-
-function SendIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <line x1="22" y1="2" x2="11" y2="13" />
-      <polygon points="22 2 15 22 11 13 2 9 22 2" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
 
 // ─── Typing indicator ──────────────────────────────────────────────────────────
 function TypingIndicator() {
@@ -118,7 +60,6 @@ export default function AIAssistant() {
   const previousFocusRef = useRef(null);
   const dialogId = useId();
 
-  // Scroll to the latest message
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, []);
@@ -127,7 +68,6 @@ export default function AIAssistant() {
     if (messages.length > 0) scrollToBottom();
   }, [messages, isLoading, scrollToBottom]);
 
-  // Open/close with scroll lock + focus management
   const openPanel = useCallback(() => {
     previousFocusRef.current = document.activeElement;
     setIsOpen(true);
@@ -135,7 +75,6 @@ export default function AIAssistant() {
 
   const closePanel = useCallback(() => {
     setIsOpen(false);
-    // Restore focus to trigger button
     try {
       const target = previousFocusRef.current;
       if (target && typeof target.focus === 'function' && document.contains(target)) {
@@ -146,12 +85,9 @@ export default function AIAssistant() {
     }
   }, []);
 
-  // Lock scroll on mobile when panel is open
   useEffect(() => {
     if (isOpen) {
-      // Only lock on small screens — panel is floating on desktop
       if (window.innerWidth < 480) lockScroll();
-      // Focus input after animation frame
       const raf = requestAnimationFrame(() => inputRef.current?.focus());
       return () => {
         cancelAnimationFrame(raf);
@@ -160,7 +96,6 @@ export default function AIAssistant() {
     }
   }, [isOpen]);
 
-  // Escape key closes panel; focus trap
   useEffect(() => {
     if (!isOpen) return;
 
@@ -170,7 +105,6 @@ export default function AIAssistant() {
         closePanel();
         return;
       }
-      // Focus trap inside panel
       if (e.key === 'Tab' && panelRef.current) {
         const focusable = Array.from(
           panelRef.current.querySelectorAll(
@@ -199,22 +133,18 @@ export default function AIAssistant() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, closePanel]);
 
-  // Auto-resize textarea
   const handleInputChange = useCallback((e) => {
     setInput(e.target.value);
-    // Reset height first to allow shrinking
     e.target.style.height = 'auto';
     e.target.style.height = `${Math.min(e.target.scrollHeight, 100)}px`;
   }, []);
 
-  // Send question to API
   const sendMessage = useCallback(
     async (questionText) => {
       const question = (questionText ?? input).trim();
       if (!question || isLoading) return;
       if (question.length > MAX_CHARS) return;
 
-      // Append user message immediately
       const userMsg = { role: 'user', content: question };
       setMessages((prev) => [...prev, userMsg]);
       setInput('');
@@ -290,7 +220,6 @@ export default function AIAssistant() {
 
   return (
     <>
-      {/* ─── Floating trigger button ─────────────────────────────────────── */}
       <button
         id="ai-assistant-trigger"
         type="button"
@@ -301,13 +230,12 @@ export default function AIAssistant() {
         aria-controls={isOpen ? dialogId : undefined}
       >
         {isOpen ? (
-          <CloseIcon />
+          <X size={20} aria-hidden="true" />
         ) : (
-          <BotIcon className={styles.triggerIcon} />
+          <Bot size={22} className={styles.triggerIcon} aria-hidden="true" />
         )}
       </button>
 
-      {/* ─── Chat panel ──────────────────────────────────────────────────── */}
       {isOpen && (
         <div
           id={dialogId}
@@ -317,9 +245,10 @@ export default function AIAssistant() {
           aria-modal="false"
           aria-label="AI Portfolio Assistant"
         >
-          {/* Header */}
           <div className={styles.header}>
-            <div className={styles.headerIcon} aria-hidden="true">🤖</div>
+            <div className={styles.headerIcon} aria-hidden="true">
+              <Bot size={16} />
+            </div>
             <div className={styles.headerText}>
               <p className={styles.headerTitle}>Portfolio Assistant</p>
               <p className={styles.headerSubtitle}>Ask about Abdul Kadir&apos;s experience &amp; skills</p>
@@ -330,16 +259,17 @@ export default function AIAssistant() {
               onClick={closePanel}
               aria-label="Close assistant panel"
             >
-              <CloseIcon />
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
 
-          {/* Messages */}
           <div className={styles.messages} aria-live="polite" aria-relevant="additions">
             {showSuggestions && (
               <div className={styles.welcome}>
-                <span className={styles.welcomeEmoji}>👋</span>
-                <p className={styles.welcomeTitle}>Hi! I&apos;m Abdul Kadir&apos;s AI assistant.</p>
+                <div className={styles.welcomeBadge} aria-hidden="true">
+                  <Sparkles size={18} />
+                </div>
+                <p className={styles.welcomeTitle}>Abdul Kadir&apos;s Portfolio Assistant</p>
                 <p className={styles.welcomeText}>
                   Ask me anything about his skills, projects, or experience.
                 </p>
@@ -368,7 +298,6 @@ export default function AIAssistant() {
             <div ref={messagesEndRef} aria-hidden="true" />
           </div>
 
-          {/* Input */}
           <form className={styles.inputArea} onSubmit={handleFormSubmit} noValidate>
             <textarea
               ref={inputRef}
@@ -391,7 +320,7 @@ export default function AIAssistant() {
               aria-label="Send question"
               disabled={isLoading || !input.trim() || charOver}
             >
-              <SendIcon />
+              <Send size={16} aria-hidden="true" />
             </button>
           </form>
           {input.length > MAX_CHARS * 0.85 && (

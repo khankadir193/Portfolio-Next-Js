@@ -1,24 +1,31 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { Sun, Moon, Menu, X, Download } from 'lucide-react';
+import { useTheme } from './components/ThemeProvider';
 import { lockScroll, unlockScroll } from './utils/scrollLock';
+import styles from './Navbar.module.css';
 
-const NAV_ITEMS = ["about", "skills", "experience", "project", "education", "contact"];
+const NAV_ITEMS = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+];
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState('about');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navRef = useRef(null);
+  const { theme, toggleTheme } = useTheme();
+  const intersectingSections = useRef(new Map());
 
   const closeMenu = useCallback(() => {
     setIsMenuOpen(false);
   }, []);
 
-  // Use a ref to track all currently intersecting sections
-  const intersectingSections = useRef(new Map());
-
-  // Use IntersectionObserver instead of scroll listener + offsetTop reads.
   useEffect(() => {
+    const ids = ['about', ...NAV_ITEMS.map((item) => item.id)];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -29,13 +36,10 @@ export default function Navbar() {
           }
         });
 
-        // Find the section closest to the top of the viewport (top >= 0 or largest negative)
         let closest = null;
         let minDistance = Infinity;
 
         intersectingSections.current.forEach((entry, id) => {
-          // We want the section that is most prominently occupying the viewport.
-          // A good heuristic is the one whose top is closest to 0.
           const distance = Math.abs(entry.boundingClientRect.top);
           if (distance < minDistance) {
             minDistance = distance;
@@ -48,18 +52,17 @@ export default function Navbar() {
         }
       },
       {
-        rootMargin: '-80px 0px -50% 0px',
+        rootMargin: '-80px 0px -55% 0px',
         threshold: 0,
       }
     );
 
-    const sections = NAV_ITEMS.map((id) => document.getElementById(id)).filter(Boolean);
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
     sections.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
   }, []);
 
-  // Close menu on Escape key
   useEffect(() => {
     if (!isMenuOpen) return;
     const handleKeyDown = (e) => {
@@ -72,7 +75,6 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isMenuOpen, closeMenu]);
 
-  // Scroll lock — ref-counted so it cooperates with modals (Issue 10).
   useEffect(() => {
     if (isMenuOpen) {
       lockScroll();
@@ -80,68 +82,137 @@ export default function Navbar() {
     }
   }, [isMenuOpen]);
 
-  const handleNavClick = useCallback((e, item) => {
-    e.preventDefault();
-    closeMenu();
-    setActiveSection(item);
-    const section = document.getElementById(item);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-      window.history.replaceState(null, null, `#${item}`);
-    }
-  }, [closeMenu]);
+  const handleNavClick = useCallback(
+    (e, id) => {
+      e.preventDefault();
+      closeMenu();
+      setActiveSection(id);
+      const section = document.getElementById(id);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+        window.history.replaceState(null, null, `#${id}`);
+      }
+    },
+    [closeMenu]
+  );
 
   return (
     <>
-      <nav className="navbar" role="navigation" aria-label="Main navigation">
-        <h1 className="brand">Abdul Kadir Khan</h1>
+      <nav className={styles.navbar} role="navigation" aria-label="Main navigation">
+        <div className={styles.inner}>
+          <a
+            href="#about"
+            className={styles.brand}
+            onClick={(e) => handleNavClick(e, 'about')}
+          >
+            Abdul Kadir Khan
+          </a>
 
-        <button
-          className={`navbar-toggle ${isMenuOpen ? 'active' : ''}`}
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={isMenuOpen}
-          type="button"
-        >
-          <span className="navbar-toggle-bar"></span>
-          <span className="navbar-toggle-bar"></span>
-          <span className="navbar-toggle-bar"></span>
-        </button>
+          <div className={styles.desktopNav}>
+            <ul className={styles.navLinks}>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className={`${styles.navLink} ${
+                      activeSection === item.id ? styles.active : ''
+                    }`}
+                    onClick={(e) => handleNavClick(e, item.id)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
 
-        <ul
-          className={`nav-links ${isMenuOpen ? 'mobile-open' : ''}`}
-          ref={navRef}
-        >
-          {NAV_ITEMS.map((item) => (
-            <li key={item}>
-              <a
-                href={`#${item}`}
-                className={activeSection === item ? 'active' : ''}
-                onClick={(e) => handleNavClick(e, item)}
+            <div className={styles.actions}>
+              <button
+                type="button"
+                className={styles.themeBtn}
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
               >
-                {item}
+                <Sun size={16} className={styles.sunIcon} aria-hidden="true" />
+                <Moon size={16} className={styles.moonIcon} aria-hidden="true" />
+              </button>
+
+              <a
+                href="/cv/Kadir-CV.pdf"
+                download="Kadir-CV.pdf"
+                className={styles.resumeBtn}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Download size={14} aria-hidden="true" />
+                <span>Resume</span>
               </a>
-            </li>
-          ))}
-          <li>
-            <a
-              href="/cv/Kadir-CV.pdf"
-              download="Kadir-CV.pdf"
-              className="download-resume-btn"
-              target="_blank"
-              rel="noopener noreferrer"
+            </div>
+          </div>
+
+          <div className={styles.mobileActions}>
+            <button
+              type="button"
+              className={styles.themeBtn}
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
             >
-              Download Resume
-            </a>
-          </li>
-        </ul>
+              <Sun size={16} className={styles.sunIcon} aria-hidden="true" />
+              <Moon size={16} className={styles.moonIcon} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className={styles.menuBtn}
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div className={styles.mobilePanel}>
+            <ul className={styles.mobileList}>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className={`${styles.mobileLink} ${
+                      activeSection === item.id ? styles.mobileActive : ''
+                    }`}
+                    onClick={(e) => handleNavClick(e, item.id)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="/cv/Kadir-CV.pdf"
+                  download="Kadir-CV.pdf"
+                  className={styles.mobileResumeBtn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                >
+                  <Download size={15} aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        )}
       </nav>
 
-      <div
-        className={`nav-overlay ${isMenuOpen ? 'visible' : ''}`}
-        onClick={closeMenu}
-        aria-hidden="true"
-      />
+      {isMenuOpen && (
+        <div
+          className={styles.overlay}
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+      )}
     </>
   );
 }

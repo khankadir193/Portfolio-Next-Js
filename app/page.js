@@ -1,12 +1,8 @@
-// Server Component — no "use client" directive.
-// Sections are imported directly and rendered server-side where possible.
-// Only genuinely interactive leaf components carry "use client".
-
 import Navbar from './Navbar';
 import About from './About';
-import SkillsSection from './sections/SkillsSection';
-import ExperienceSection from './sections/ExperienceSection';
 import ProjectsSection from './sections/ProjectsSection';
+import ExperienceSection from './sections/ExperienceSection';
+import SkillsSection from './sections/SkillsSection';
 import EducationSection from './sections/EducationSection';
 import ContactSection from './sections/ContactSection';
 import Footer from './Footer';
@@ -18,19 +14,14 @@ export default function Home() {
         <Navbar />
       </header>
 
-      <div>
-        <About />
-        {/*
-          Plain div replacing MUI Container — avoids pulling the MUI/Emotion chunk
-          into this Server Component. The max-width and padding match Container maxWidth="lg".
-        */}
-        <div className="page-container">
-          <SkillsSection />
-          <ExperienceSection />
-          <ProjectsSection />
-          <EducationSection />
-          <ContactSection />
-        </div>
+      <About />
+
+      <div className="page-container">
+        <ProjectsSection />
+        <ExperienceSection />
+        <SkillsSection />
+        <EducationSection />
+        <ContactSection />
       </div>
 
       <Footer />

@@ -1,411 +1,70 @@
-/* High-Attractive Professional Footer Styles */
-
 .footer {
-  margin-top: var(--space-6);
-  padding: var(--space-6) var(--space-4);
-  background: linear-gradient(135deg, rgba(10, 10, 15, 0.95), rgba(15, 15, 26, 0.95));
-  border-top: 1px solid rgba(0, 212, 255, 0.6);
-  backdrop-filter: blur(20px);
-  text-align: center;
-  animation: fadeInUp 2s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 -8px 30px rgba(0, 212, 255, 0.2);
+  margin-top: var(--space-12);
+  border-top: 1px solid var(--border);
+  background: var(--bg);
 }
 
-.footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #00d4ff, #0099ff, #00d4ff);
-  background-size: 200% 100%;
-  animation: shimmer 3s ease-in-out infinite;
-}
-
-.footerContent {
-  max-width: 1200px;
+.inner {
+  max-width: var(--container-max);
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: var(--space-4);
-  align-items: start;
-}
-
-/* Brand Section */
-.brandSection {
-  text-align: center;
-  position: relative;
-}
-
-.footerBrand {
-  font-size: 2rem;
-  font-weight: 900;
-  color: #00d4ff;
-  margin-bottom: var(--space-2);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
-  position: relative;
-}
-
-.footerTitle {
-  font-size: 1.1rem;
-  color: #ffffff;
-  font-weight: 600;
-  margin-bottom: var(--space-3);
-  letter-spacing: 0.05em;
-}
-
-.brandGlow {
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 100px;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
-  border-radius: 50%;
-  filter: blur(40px);
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-/* Navigation Section */
-.navSection {
-  text-align: center;
-}
-
-.sectionTitle {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #00d4ff;
-  margin-bottom: var(--space-3);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
-}
-
-.footerNav {
+  padding: var(--space-3);
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.copy {
+  font-size: var(--text-caption);
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
 }
 
 .navLink {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  padding: 0.4rem 0.8rem;
-  border-radius: 0.5rem;
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  display: block;
-  text-align: center;
+  font-size: var(--text-caption);
+  color: var(--muted);
+  transition: color 0.15s ease;
 }
 
 .navLink:hover {
-  background: rgba(0, 212, 255, 0.25);
-  color: #00d4ff;
-  transform: translateY(-2px);
-  border-color: rgba(0, 212, 255, 0.8);
-  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+  color: var(--text);
 }
 
-/* Contact Section */
-.contactSection {
-  text-align: center;
-}
-
-.contactInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.contactItem {
+.socials {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  padding: 0.7rem;
-  border: 1px solid rgba(0, 212, 255, 0.4);
-  border-radius: 0.5rem;
-  background: rgba(0, 212, 255, 0.08);
-  transition: all 0.3s ease;
-}
-
-.contactItem:hover {
-  border-color: rgba(0, 212, 255, 0.8);
-  background: rgba(0, 212, 255, 0.15);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
-}
-
-.contactIcon {
-  color: #00d4ff;
-  font-size: 1.2rem;
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
-}
-
-.contactText {
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
-}
-
-/* Social Media Section */
-.socialSection {
-  text-align: center;
-}
-
-.socialLinks {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  gap: 8px;
 }
 
 .socialLink {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  padding: 0.7rem;
-  border: 1px solid rgba(0, 212, 255, 0.5);
-  border-radius: 0.5rem;
-  background: rgba(0, 212, 255, 0.1);
-  color: #ffffff;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-}
-
-.socialLink::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transition: left 0.5s ease;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .socialLink:hover {
-  background: rgba(0, 212, 255, 0.3);
-  border-color: rgba(0, 212, 255, 0.9);
-  color: #00d4ff;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+  border-color: var(--border-hover);
+  color: var(--text);
 }
 
-.socialLink:hover::before {
-  left: 100%;
-}
-
-.socialLink svg {
-  font-size: 1.5rem;
-  text-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
-}
-
-.socialText {
-  font-size: 1rem;
-  font-weight: 600;
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
-}
-
-/* Copyright Section */
-.copyrightSection {
-  grid-column: 1 / -1;
-  text-align: center;
-  margin-top: var(--space-4);
-  position: relative;
-}
-
-.footerCopyright {
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 500;
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
-  margin: 0;
-  position: relative;
-  z-index: 2;
-}
-
-.footerGlow {
-  position: absolute;
-  bottom: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 200px;
-  height: 60px;
-  background: radial-gradient(ellipse, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
-  filter: blur(30px);
-  animation: pulseGlow 6s ease-in-out infinite reverse;
-}
-
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.3;
-    transform: translateX(-50%) scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: translateX(-50%) scale(1.1);
-  }
-}
-
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .footerContent {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-4);
-  }
-  
-  .footerBrand {
-    font-size: 1.8rem;
-  }
-  
-  .sectionTitle {
-    font-size: 1.1rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .footer {
-    padding: 3rem 1rem;
-  }
-  
-  .footerContent {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-    text-align: center;
-  }
-
-  .brandSection,
-  .navSection,
-  .contactSection,
-  .socialSection {
-    padding-bottom: var(--space-4);
-    border-bottom: 1px solid rgba(0, 212, 255, 0.15);
-  }
-
-  .brandSection {
-    border-bottom: none;
-  }
-  
-  .footerBrand {
-    font-size: 1.7rem;
-    margin-bottom: var(--space-1);
-  }
-  
-  .footerTitle {
-    font-size: 1rem;
-    margin-bottom: var(--space-2);
-  }
-  
-  .sectionTitle {
-    font-size: 1rem;
-    margin-bottom: var(--space-3);
-  }
-  
-  .footerNav {
-    gap: 0.5rem;
-  }
-  
-  .navLink {
-    padding: 0.35rem 0.7rem;
-    font-size: 0.85rem;
-  }
-  
-  .contactInfo {
-    gap: 0.6rem;
-  }
-  
-  .contactItem {
-    padding: 0.5rem;
-  }
-  
-  .socialLinks {
-    gap: 0.6rem;
-  }
-  
-  .socialLink {
-    padding: 0.6rem;
-  }
-  
-  .socialLink svg {
-    font-size: 1.2rem;
-  }
-
-  .copyrightSection {
-    margin-top: 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer {
-    padding: 2rem 0.75rem;
-  }
-  
-  .footerBrand {
-    font-size: 1.5rem;
-    letter-spacing: 0.05em;
-  }
-  
-  .footerTitle {
-    font-size: 0.95rem;
-  }
-  
-  .sectionTitle {
-    font-size: 0.95rem;
-  }
-  
-  .navLink {
-    padding: 0.3rem 0.6rem;
-    font-size: 0.8rem;
-  }
-  
-  .contactItem {
-    padding: 0.45rem;
+@media (max-width: 640px) {
+  .inner {
+    padding: var(--space-3) var(--space-2);
     flex-direction: column;
-    gap: 0.25rem;
-  }
-  
-  .socialLink {
-    padding: 0.5rem;
-  }
-  
-  .socialLink svg {
-    font-size: 1.1rem;
-  }
-  
-  .socialText {
-    font-size: 0.85rem;
+    align-items: flex-start;
+    gap: var(--space-2);
   }
 }

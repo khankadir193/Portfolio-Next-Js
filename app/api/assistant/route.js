@@ -26,9 +26,10 @@ in developing responsive interfaces, integrating REST APIs, and optimizing appli
 performance. Currently expanding expertise in TypeScript and Next.js.
 
 WORK EXPERIENCE:
-1. Career Break / Independent Professional Development (Sep 2025 - Present)
+1. Independent Product Work - Independent Professional Development (Sep 2025 - Present)
    - Focused on upskilling in Next.js and TypeScript through hands-on SaaS development.
    - Architected and deployed InsightAI, a multi-tenant SaaS dashboard.
+   - Built AI Help Desk, a full-stack RBAC support ticket platform.
    - Ranked Top 30% in the OpenAI x NamasteDev Codex Hackathon 2026.
    - Skills: Next.js, TypeScript, PostgreSQL, Supabase
 
@@ -57,31 +58,31 @@ Tools: Git, GitHub, Vite, npm, ESLint, Prettier, Chrome DevTools,
        Jest, Unit Testing, VS Code, Tailwind CSS, Material UI, Styled-Components
 
 PROJECTS:
-1. AI Help Desk, Full-Stack Support Platform (2026) - Live: https://ai-help-desk-frontend-ten.vercel.app/
+1. AI SaaS Dashboard (2025-Present) - Live: https://ai-dasboard.vercel.app/dashboard
+   - Multi-tenant SaaS dashboard.
+   - Technologies: React, Redux Toolkit, Supabase, Tailwind CSS, Recharts
+   - Features: Secure auth, tenant-aware data isolation, RBAC, AI-powered chat/insights,
+     interactive analytics, invitation-based onboarding, real-time KPI reporting.
+     Optimized via lazy loading, caching, code splitting, reduced re-renders.
+
+2. AI Help Desk, Full-Stack Support Platform (2026) - Live: https://ai-help-desk-frontend-ten.vercel.app/
    - GitHub: https://github.com/khankadir193/ai-help-desk-frontend (frontend), https://github.com/khankadir193/ai-helpdesk-backend (backend)
    - Role-based support ticket platform for Admin, Agent, and Customer with session authentication,
      a database-driven 13-permission RBAC matrix, ticket workflows, and Groq-powered ticket
      classification, priority suggestions, reply drafts, and conversation summaries.
    - Technologies: React.js, JavaScript, React Query, Node.js, Express.js, PostgreSQL, Groq AI, RBAC, Session Auth
 
-2. AI SaaS Dashboard (2025-Present) - Live: https://ai-dasboard.vercel.app/dashboard
-   - Production-ready, multi-tenant SaaS dashboard.
-   - Technologies: React, Redux Toolkit, Supabase, Tailwind CSS, Recharts
-   - Features: Secure auth, tenant-aware data isolation, RBAC, AI-powered chat/insights,
-     interactive analytics, invitation-based onboarding, real-time KPI reporting.
-     Optimized via lazy loading, caching, code splitting, reduced re-renders.
+3. Portfolio Website (Aug 2023 - Oct 2023) - Live: https://abdulkadirkhan786.netlify.app/
+   - Modern, responsive portfolio in React.js and Styled Components.
+   - Technologies: React.js, JavaScript, HTML5, CSS3, Styled Components, Git, GitHub Pages
 
-3. Quiz Application (Jun 2023 - Jul 2023) - Live: https://reactbrainchallenges.netlify.app/
-   - React JS quiz covering basic and advanced knowledge levels.
-   - Technologies: React.js, Redux, Bootstrap, HTML, CSS, JavaScript
-
-4. FitNess App (Jun 2023 - Jul 2023) - Live: http://liftlifefitness.netlify.app/
+4. Fitness App (Jun 2023 - Jul 2023) - Live: http://liftlifefitness.netlify.app/
    - Fitness guidance app with diverse exercise categories.
    - Technologies: React.js, Redux, Bootstrap, HTML, CSS, JavaScript, Material UI, RapidAPI
 
-5. Portfolio Website (Aug 2023 - Oct 2023) - Live: https://abdulkadirkhan786.netlify.app/
-   - Modern, responsive portfolio in React.js and Styled Components.
-   - Technologies: React.js, JavaScript, HTML5, CSS3, Styled Components, Git, GitHub Pages
+5. Quiz Application (Jun 2023 - Jul 2023) - Live: https://reactbrainchallenges.netlify.app/
+   - React JS quiz covering basic and advanced knowledge levels.
+   - Technologies: React.js, Redux, Bootstrap, HTML, CSS, JavaScript
 
 EDUCATION:
 1. Master of Computer Application (MCA) - Vellore Institute of Technology (Jul 2019 - May 2022)

@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { PhoneIcon as Phone, LocationIcon as LocationOn, LinkedInIcon as LinkedIn, GitHubIcon as GitHub, MailIcon as Mail } from '../components/Icons';
+import { Mail, Download, ArrowUpRight, MapPin } from 'lucide-react';
+import { GitHubIcon, LinkedInIcon } from '../components/Icons';
 import { SectionTitle } from '../SectionComponents';
+import MotionSection from '../components/MotionSection';
 import styles from './ContactSection.module.css';
 
 export default function ContactSection() {
@@ -19,7 +21,6 @@ export default function ContactSection() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear field-level error on change
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
@@ -52,14 +53,12 @@ export default function ContactSection() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Client-side validation
     const newErrors = validateForm();
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
 
-    // Prevent duplicate submissions
     if (status === 'submitting') return;
 
     setStatus('submitting');
@@ -87,7 +86,6 @@ export default function ContactSection() {
         setServerMessage(
           data.message || 'Something went wrong. Please try again or email directly.'
         );
-        // Merge any server-side field errors
         if (data.errors) {
           setErrors((prev) => ({ ...prev, ...data.errors }));
         }
@@ -101,73 +99,77 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className={styles.contactSection} aria-labelledby="contact-heading">
-      <SectionTitle id="contact-heading">Get In Touch</SectionTitle>
+    <section id="contact" className="section-block" aria-labelledby="contact-heading">
+      <MotionSection>
+        <SectionTitle
+          id="contact-heading"
+          subtitle="Open to frontend and full-stack engineering roles. Feel free to reach out."
+        >
+          Contact
+        </SectionTitle>
 
-      <div className={styles.contactGrid}>
-        {/* Left — Contact Info */}
-        <div className={styles.contactGridLeft}>
-          <div className={styles.contactCard}>
-            <div className={styles.contactInfo}>
-              <div className={styles.infoItem}>
-                <Mail className={styles.infoIcon} />
-                <span className={styles.infoText}>abdulkadirk059@gmail.com</span>
-              </div>
-              <div className={styles.infoItem}>
-                <Phone className={styles.infoIcon} />
-                <span className={styles.infoText}>+91 7081071456</span>
-              </div>
-              <div className={styles.infoItem}>
-                <LocationOn className={styles.infoIcon} />
-                <span className={styles.infoText}>India</span>
+        <div className={styles.grid}>
+          {/* Left — Direct links */}
+          <div className={styles.infoCard}>
+            <div className={styles.infoTop}>
+              <h3 className={styles.cardHeading}>Connect directly</h3>
+              <p className={styles.cardNote}>
+                Prefer email or LinkedIn? Reach out anytime and I&apos;ll respond promptly.
+              </p>
+
+              <div className={styles.linkList}>
+                <a
+                  href="mailto:abdulkadirk059@gmail.com"
+                  className={styles.contactRow}
+                >
+                  <Mail size={17} className={styles.rowIcon} aria-hidden="true" />
+                  <span className={styles.rowText}>abdulkadirk059@gmail.com</span>
+                  <ArrowUpRight size={15} className={styles.rowArrow} aria-hidden="true" />
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/abdul-kadir-pathan5439/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.contactRow}
+                >
+                  <LinkedInIcon size={17} className={styles.rowIcon} />
+                  <span className={styles.rowText}>LinkedIn</span>
+                  <ArrowUpRight size={15} className={styles.rowArrow} aria-hidden="true" />
+                </a>
+
+                <a
+                  href="https://github.com/khankadir193"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.contactRow}
+                >
+                  <GitHubIcon size={17} className={styles.rowIcon} />
+                  <span className={styles.rowText}>GitHub</span>
+                  <ArrowUpRight size={15} className={styles.rowArrow} aria-hidden="true" />
+                </a>
+
+                <div className={styles.locationRow}>
+                  <MapPin size={17} className={styles.rowIcon} aria-hidden="true" />
+                  <span className={styles.rowText}>India · Remote / Relocation</span>
+                </div>
               </div>
             </div>
 
-            <div className={styles.socialLinks}>
-              <a
-                href="https://www.linkedin.com/in/abdul-kadir-pathan5439/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialIcon}
-                aria-label="LinkedIn"
-              >
-                <LinkedIn />
-              </a>
-              <a
-                href="https://github.com/khankadir193"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialIcon}
-                aria-label="GitHub"
-              >
-                <GitHub />
-              </a>
-              <a
-                href="mailto:abdulkadirk059@gmail.com"
-                className={styles.socialIcon}
-                aria-label="Email"
-              >
-                <Mail />
-              </a>
-            </div>
-
-            <div className={styles.resumeSection}>
-              <a
-                href="/cv/Kadir-CV.pdf"
-                download="Kadir-CV.pdf"
-                className={styles.downloadResumeBtn}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Download Resume
-              </a>
-            </div>
+            <a
+              href="/cv/Kadir-CV.pdf"
+              download="Kadir-CV.pdf"
+              className={styles.resumeBtn}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>Download Resume</span>
+            </a>
           </div>
-        </div>
 
-        {/* Right — Contact Form */}
-        <div className={styles.contactGridRight}>
-          <form onSubmit={handleSubmit} className={styles.contactForm} noValidate>
+          {/* Right — Contact Form */}
+          <form onSubmit={handleSubmit} className={styles.formCard} noValidate>
             <div className={styles.formGroup}>
               <label className={styles.formLabel} htmlFor="contact-name">
                 Name
@@ -200,7 +202,7 @@ export default function ContactSection() {
                 value={formData.email}
                 onChange={handleChange}
                 className={styles.formInput}
-                placeholder="Your email"
+                placeholder="you@company.com"
                 autoComplete="email"
               />
               {errors.email && (
@@ -220,7 +222,7 @@ export default function ContactSection() {
                 value={formData.message}
                 onChange={handleChange}
                 className={styles.formTextarea}
-                placeholder="Your message"
+                placeholder="Tell me about the role or project..."
                 rows={4}
               />
               {errors.message && (
@@ -238,7 +240,6 @@ export default function ContactSection() {
               {status === 'submitting' ? 'Sending...' : 'Send Message'}
             </button>
 
-            {/* Inline status messages — no alert() */}
             {status === 'success' && (
               <div className={styles.successMessage} role="status">
                 {serverMessage}
@@ -251,7 +252,7 @@ export default function ContactSection() {
             )}
           </form>
         </div>
-      </div>
+      </MotionSection>
     </section>
   );
 }
